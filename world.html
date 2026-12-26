@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sama's World • 2027</title>
+  <style>
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: #080b20;
+      color: #fff;
+      font-family: Tahoma, Arial, sans-serif
+    }
+
+    body {
+      overflow-x: hidden
+    }
+
+    .scene {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background: #080b20;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start
+    }
+
+    .art {
+      position: relative;
+      width: min(100%, 1536px);
+      line-height: 0
+    }
+
+    .art img {
+      display: block;
+      width: 100%;
+      height: auto
+    }
+
+    .hotspot {
+      position: absolute;
+      display: block;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      border-radius: 18px;
+      z-index: 3
+    }
+
+    .hotspot:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px
+    }
+
+    #letter {
+      left: 39%;
+      top: 42%;
+      width: 25%;
+      height: 20%
+    }
+
+    #music {
+      left: 13.5%;
+      top: 88%;
+      width: 25%;
+      height: 8%
+    }
+
+    #videos {
+      left: 39%;
+      top: 88%;
+      width: 23%;
+      height: 8%
+    }
+
+    #photos {
+      left: 64%;
+      top: 88%;
+      width: 23%;
+      height: 8%
+    }
+
+    #home {
+      left: 1%;
+      top: 0.5%;
+      width: 17%;
+      height: 8%
+    }
+
+    #power {
+      right: 1%;
+      top: 0.5%;
+      width: 12%;
+      height: 7%
+    }
+
+    #snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      overflow: hidden
+    }
+
+    \n.flake {
+      will-change: transform;
+      text-rendering: geometricPrecision
+    }
+
+    .flake {
+      position: absolute;
+      top: -24px;
+      color: #fff;
+      text-shadow: 0 0 7px #dff7ff;
+      animation: fall linear infinite;
+      opacity: .9
+    }
+
+    @keyframes fall {
+      to {
+        transform: translate3d(var(--drift), 110vh, 0) rotate(360deg)
+      }
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background: #030615df;
+      backdrop-filter: blur(8px);
+      padding: 18px;
+      align-items: center;
+      justify-content: center
+    }
+
+    .modal.open {
+      display: flex
+    }
+
+    .paper {
+      width: min(790px, 96vw);
+      max-height: 92vh;
+      overflow: auto;
+      position: relative;
+      isolation: isolate;
+      color: #4b2514;
+      padding: clamp(30px, 5vw, 58px) clamp(25px, 5.5vw, 66px);
+      line-height: 2.05;
+      background: radial-gradient(ellipse at 18% 14%, #fff0bd88 0 3%, transparent 28%), radial-gradient(ellipse at 82% 78%, #9c4e1d22 0 4%, transparent 30%), repeating-linear-gradient(4deg, #00000005 0 1px, transparent 1px 5px), linear-gradient(115deg, #c98a42, #f2d29a 14%, #e7bd7b 48%, #f5d9a1 78%, #bd7938);
+      box-shadow: 0 22px 85px #000d, inset 0 0 28px #8b4b1e77;
+      clip-path: polygon(2% 1%, 8% 2%, 13% 0, 20% 2%, 28% 1%, 35% 2%, 43% 0, 51% 2%, 59% 1%, 67% 2%, 74% 0, 82% 2%, 91% 1%, 98% 3%, 97% 10%, 99% 17%, 97% 25%, 99% 34%, 97% 43%, 100% 51%, 97% 60%, 99% 69%, 97% 77%, 99% 86%, 96% 98%, 88% 97%, 80% 100%, 72% 98%, 64% 100%, 56% 98%, 48% 100%, 40% 98%, 31% 100%, 23% 98%, 15% 100%, 7% 97%, 2% 99%, 3% 90%, 1% 82%, 3% 73%, 1% 64%, 3% 55%, 0 46%, 3% 37%, 1% 28%, 3% 19%, 1% 10%)
+    }
+
+    .paper:before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      z-index: -1;
+      border: 1px solid #98602d88;
+      clip-path: inherit;
+      pointer-events: none
+    }
+
+    .paper:after {
+      content: "✦     ❧     ✦";
+      position: absolute;
+      bottom: 12px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      color: #9b5a28aa;
+      font-size: 17px;
+      letter-spacing: 12px;
+      pointer-events: none
+    }
+
+    .paper h1 {
+      text-align: center;
+      color: #7b2c18;
+      font-family: Georgia, serif;
+      font-size: clamp(24px, 4vw, 34px);
+      margin: 5px 0 20px;
+      text-shadow: 0 1px #ffe8b8
+    }
+
+    .paper p {
+      white-space: pre-line;
+      font-size: clamp(15px, 2.1vw, 18px);
+      margin: 0;
+      text-shadow: 0 1px #fff0d0
+    }
+
+    .signature {
+      text-align: center;
+      direction: ltr;
+      font-weight: bold;
+      color: #782515;
+      font-size: clamp(17px, 3vw, 23px);
+      margin: 24px 0 20px;
+      text-shadow: 0 1px #ffe4b1
+    }
+
+    .close {
+      position: sticky;
+      top: 0;
+      float: left;
+      border: 1px solid #e8bd7c;
+      border-radius: 20px;
+      padding: 8px 15px;
+      background: #782c1e;
+      color: #fff5df;
+      font-size: 15px;
+      cursor: pointer;
+      z-index: 2;
+      box-shadow: 0 3px 10px #54220b66
+    }
+
+    .mediaPanel {
+      width: min(920px, 96vw);
+      max-height: 92vh;
+      overflow: auto;
+      padding: 28px 22px;
+      border: 1px solid #ff8dbb88;
+      border-radius: 24px;
+      background: linear-gradient(145deg, #11142df5, #25142ff5);
+      box-shadow: 0 0 45px #ff2e8066;
+      text-align: center
+    }
+
+    .mediaPanel h2 {
+      color: #ffb6d0;
+      margin: 0 0 12px
+    }
+
+    .mediaPanel p {
+      line-height: 1.8;
+      color: #f3dce7
+    }
+
+    .mediaPanel button {
+      border: 0;
+      border-radius: 20px;
+      padding: 10px 20px;
+      background: #e72b68;
+      color: #fff;
+      cursor: pointer
+    }
+
+    #notice {
+      font-size: 13px;
+      color: #e9cbd8;
+      margin-top: 12px
+    }
+
+    .trackList {
+      display: grid;
+      gap: 13px;
+      max-width: 650px;
+      margin: 20px auto
+    }
+
+    .track {
+      padding: 14px 16px;
+      border: 1px solid #ffffff30;
+      border-radius: 17px;
+      background: #ffffff0d;
+      display: flex;
+      align-items: center;
+      gap: 14px
+    }
+
+    .track .disc {
+      font-size: 25px
+    }
+
+    .track audio {
+      width: 100%;
+      height: 38px;
+      min-width: 0;
+      accent-color: #ff6b9d
+    }
+
+    .videoGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 15px;
+      margin: 20px auto
+    }
+
+    .videoGrid video {
+      display: block;
+      width: 100%;
+      max-height: 65vh;
+      background: #000;
+      border: 1px solid #ffffff45;
+      border-radius: 16px;
+      box-shadow: 0 7px 24px #0007
+    }
+
+    .photoGrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 13px;
+      margin: 20px auto
+    }
+
+    .photoGrid img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 15px;
+      border: 1px solid #ffffff45;
+      box-shadow: 0 7px 24px #0007;
+      cursor: zoom-in;
+      transition: transform .2s
+    }
+
+    .photoGrid img:hover {
+      transform: scale(1.025)
+    }
+
+    #photoViewer {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: #000e;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px
+    }
+
+    #photoViewer.open {
+      display: flex
+    }
+
+    #photoViewer img {
+      max-width: 95vw;
+      max-height: 88vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 10px 50px #000
+    }
+
+    @media(max-width:600px) {
+      .art {
+        width: 100%
+      }
+
+      .modal {
+        padding: 8px
+      }
+
+      .paper {
+        max-height: 96vh;
+        padding: 28px 24px 40px;
+        line-height: 1.9
+      }
+
+      .paper p {
+        font-size: 15px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scene">
+    <div class="art">
+      <img src="assets/sama-second-page.jpg" alt="عالم سما في ليلة رأس السنة 2027 مع الألعاب النارية والظرف والهدايا">
+      <button class="hotspot" id="letter" aria-label="افتحي ظرف To Sama" onclick="openModal('letterModal')"></button>
+      <button class="hotspot" id="music" aria-label="الأغاني"
+        onclick="openMedia('الأغاني 🎵','هنا هنضيف الأغاني اللي اخترتها لسما.')"></button>
+      <button class="hotspot" id="videos" aria-label="الفيديوهات"
+        onclick="openMedia('الفيديوهات 🎬','هنا هتظهر فيديوهات وذكرياتكم.')"></button>
+      <button class="hotspot" id="photos" aria-label="الصور"
+        onclick="openMedia('الصور 📸','هنا هيتعرض ألبوم الصور بتاعكم.')"></button>
+      <a class="hotspot" id="home" href="index.html" aria-label="العودة لتسجيل الدخول"></a>
+      <a class="hotspot" id="power" href="index.html" aria-label="الخروج والعودة لتسجيل الدخول"></a>
+    </div>
+  </div>
+  <div id="snow"></div>
+
+  <div class="modal" id="letterModal" onclick="if(event.target===this)closeModal('letterModal')">
+    <article class="paper">
+      <button class="close" onclick="closeModal('letterModal')">✕</button>
+      <h1>❤️</h1>
+      <p>سنة جديدة بتبدأ، ومع بداية السنة دي حبيت تكون أول هدية ليكي مش مجرد حاجة تفرحك، لكن ذكرى تفضل معاكي وتفكرك قد
+        إيه إنتِ غالية عندي.
+
+        مش عارف 2027 مخبّية لينا إيه، ولا الأيام الجاية هتاخدنا لفين، بس كل اللي أتمناه إنك تفضلي جزء من أيامي، وتكوني
+        موجودة في كل لحظة حلوة جاية.
+
+        عارفة إيه أجمل حاجة في وجودك؟
+        إنك بتخلي أبسط التفاصيل ليها معنى، وإن ضحكتك قادرة تغيّر يوم كامل، وإن مجرد وجودك بيخلّي الدنيا ألطف وأجمل.
+
+        أنا مش بوعدك إن كل الأيام هتكون مثالية، لكن بوعدك إني أفضل أختارك كل يوم، وأفضل أحاول أخليكي سعيدة، وأكون سبب في
+        ضحكتك، ونفضل نكوّن ذكريات نحكي عنها بعد سنين.
+
+        نفسي السنة دي تكون مليانة ضحكنا، وكلامنا اللي مبيخلصش، ولحظاتنا الصغيرة اللي بالنسبالنا بتساوي الدنيا كلها.
+
+        ولو ليا أمنية واحدة مع بداية السنة الجديدة، فهي إن أشوفك دايمًا مبسوطة، وإن أفضل قريب من قلبك مهما الأيام
+        اتغيرت.
+
+        كل سنة وإنتِ أجمل صدفة، وأحنّ قلب، وأجمل حكاية في حياتي.
+
+        بحبك يا سما، واللي جاي نفسي يكون أحلى وإحنا سوا.</p>
+      <div class="signature">𝑰 𝑳𝒐𝒗𝒆 𝒀𝒐𝒖, 𝑴𝒚 𝑺𝒕𝒓𝒂𝒘𝒃𝒆𝒓𝒓𝒚 ❤️🍓</div>
+    </article>
+  </div>
+  <div class="modal" id="mediaModal" onclick="if(event.target===this)closeModal('mediaModal')">
+    <div class="mediaPanel">
+      <div id="mediaContent"></div><button onclick="closeModal('mediaModal')">✕</button>
+    </div>
+  </div>
+  <div id="photoViewer" onclick="this.classList.remove('open')"><img id="largePhoto" alt="صورة من الذكريات"></div>
+  <script>
+    function openModal(id) { document.getElementById(id).classList.add('open') }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); if (id === 'mediaModal') document.querySelectorAll('audio,video').forEach(player => player.pause()) }
+    const musicFiles = ['assets/track-1.mp3', 'assets/track-2.mp3', 'assets/track-3.mp3'];
+    const videoFiles = ['assets/video-1.mp4', 'assets/video-2.mp4', 'assets/video-3.mp4'];
+    const photoFiles = ['assets/gallery-01.jpg', 'assets/gallery-02.jpg', 'assets/gallery-03.jpg', 'assets/gallery-04.jpg', 'assets/gallery-05.jpg', 'assets/gallery-06.jpg', 'assets/gallery-07.jpg', 'assets/gallery-08.jpg'];
+    function openMedia(title, desc) {
+      const content = document.getElementById('mediaContent');
+
+      content.innerHTML = '';
+      if (title.includes('الأغاني')) {
+        const list = document.createElement('div'); list.className = 'trackList';
+        musicFiles.forEach((src, i) => { const row = document.createElement('div'); row.className = 'track'; const disc = document.createElement('span'); disc.className = 'disc'; disc.textContent = '🎵'; const audio = document.createElement('audio'); audio.controls = true; audio.preload = 'none'; audio.src = src; audio.setAttribute('aria-label', 'المقطع الموسيقي ' + (i + 1)); row.append(disc, audio); list.append(row) });
+        list.querySelectorAll('audio').forEach(player => player.addEventListener('play', () => { document.querySelectorAll('audio').forEach(other => { if (other !== player) other.pause() }); document.querySelectorAll('video').forEach(other => other.pause()) }));
+        content.append(list);
+      } else if (title.includes('الصور')) {
+        const grid = document.createElement('div'); grid.className = 'photoGrid';
+        photoFiles.forEach(src => { const img = document.createElement('img'); img.src = src; img.alt = 'ذكرى جميلة'; img.loading = 'lazy'; img.onclick = () => { document.getElementById('largePhoto').src = src; document.getElementById('photoViewer').classList.add('open') }; grid.append(img) });
+        content.append(grid);
+      } else if (title.includes('الفيديوهات')) {
+        const grid = document.createElement('div'); grid.className = 'videoGrid';
+        videoFiles.forEach(src => { const video = document.createElement('video'); video.src = src; video.controls = true; video.preload = 'metadata'; video.playsInline = true; video.setAttribute('aria-label', 'فيديو من الذكريات'); video.addEventListener('play', () => { document.querySelectorAll('video').forEach(other => { if (other !== video) other.pause() }); document.querySelectorAll('audio').forEach(other => other.pause()) }); grid.append(video) });
+        content.append(grid);
+      } else { document.getElementById('notice').textContent = '❤️' }
+      openModal('mediaModal');
+    }
+    const snow = document.getElementById('snow');
+    for (let i = 0; i < 95; i++) { const f = document.createElement('i'); f.className = 'flake'; f.textContent = Math.random() > .2 ? '❄' : '✦'; f.style.left = Math.random() * 100 + '%'; f.style.fontSize = (8 + Math.random() * 14) + 'px'; f.style.animationDuration = (7 + Math.random() * 14) + 's'; f.style.animationDelay = (-Math.random() * 20) + 's'; f.style.setProperty('--drift', (Math.random() * 130 - 65) + 'px'); snow.appendChild(f) }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal('letterModal'); closeModal('mediaModal'); document.getElementById('photoViewer').classList.remove('open') } });
+  </script>
+</body>
+
+</html>

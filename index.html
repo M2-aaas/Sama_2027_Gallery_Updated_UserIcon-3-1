@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sama's New Year 2027 ♡</title>
+  <style>
+    :root {
+      color-scheme: dark
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      min-height: 100%;
+      background: #080d22
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: clamp(14px, 4vw, 28px);
+      background: #080d22;
+      color: #fff;
+      font-family: Tahoma, Arial, sans-serif;
+      overflow-x: hidden;
+      overflow-y: auto
+    }
+
+    body:before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url("assets/christmas-world.png") center center/cover no-repeat;
+      filter: brightness(.96);
+      z-index: 0;
+      pointer-events: none
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 410px);
+      padding: clamp(25px, 6vw, 38px) clamp(18px, 6vw, 28px);
+      border: 1px solid #ffffff28;
+      border-radius: clamp(20px, 5vw, 28px);
+      background: rgba(5, 8, 24, .10);
+      backdrop-filter: blur(1px);
+      -webkit-backdrop-filter: blur(1px);
+      box-shadow: 0 8px 35px rgba(0, 0, 0, .12);
+      text-align: center
+    }
+
+    .card-mark {
+      font-size: 42px;
+      line-height: 1.2
+    }
+
+    h1 {
+      font-size: clamp(25px, 7vw, 30px);
+      line-height: 1.25;
+      margin: 7px 0 8px;
+      color: #ffd9e7
+    }
+
+    .sub {
+      font-size: clamp(14px, 3.8vw, 16px);
+      line-height: 1.6;
+      color: #e8d8e4;
+      margin: 0 0 24px
+    }
+
+    .field {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 54px;
+      background: rgba(4, 7, 20, .13);
+      border: 1px solid #ffffff55;
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin: 13px 0;
+      direction: ltr;
+      text-align: left;
+      backdrop-filter: blur(1px)
+    }
+
+    .field .field-icon {
+      flex: 0 0 24px;
+      width: 24px;
+      height: 24px;
+      display: grid;
+      place-items: center;
+      color: #ffe2ed;
+      filter: drop-shadow(0 0 5px rgba(255, 120, 170, .85))
+    }
+
+    .field .field-icon svg {
+      width: 22px;
+      height: 22px;
+      display: block
+    }
+
+    .field input {
+      display: block;
+      min-width: 0;
+      width: 100%;
+      background: transparent;
+      border: 0;
+      outline: 0;
+      color: #fff;
+      font: 16px Tahoma, Arial, sans-serif;
+      text-align: left
+    }
+
+    .field input::placeholder {
+      color: #ffffff99
+    }
+
+    .field:focus-within {
+      border-color: #ff9fbe;
+      box-shadow: 0 0 0 3px #ff477e25
+    }
+
+    .toggle {
+      cursor: pointer;
+      user-select: none;
+      padding: 4px
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      min-height: 52px;
+      border: 0;
+      cursor: pointer;
+      border-radius: 16px;
+      padding: 13px 18px;
+      font: 700 16px Tahoma, Arial, sans-serif;
+      background: linear-gradient(100deg, #ff477e, #d51d59);
+      color: white;
+      box-shadow: 0 8px 30px #ff2d704d;
+      touch-action: manipulation
+    }
+
+    button:active {
+      transform: translateY(1px)
+    }
+
+    button:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 3px
+    }
+
+    #error {
+      color: #ff9ab8;
+      min-height: 24px;
+      margin: 8px 0;
+      font-size: 14px;
+      line-height: 1.5
+    }
+
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none
+    }
+
+    \n@media(max-width:480px) {
+      body {
+        padding: 16px
+      }
+
+      .card {
+        width: 100%;
+        max-width: 390px
+      }
+
+      .field {
+        min-height: 56px
+      }
+    }
+
+    @media(max-height:560px) and (orientation:landscape) {
+      body {
+        place-items: start center;
+        padding: 12px
+      }
+
+      .card {
+        margin: auto;
+        padding: 18px 24px
+      }
+
+      .card-mark {
+        font-size: 30px
+      }
+
+      .sub {
+        margin-bottom: 12px
+      }
+
+      .field {
+        margin: 8px 0;
+        min-height: 46px
+      }
+
+      button {
+        min-height: 46px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *:before,
+      *:after {
+        scroll-behavior: auto !important;
+        transition: none !important
+      }
+    }
+  </style>
+</head>
+
+<body><canvas id="fireworks" aria-hidden="true"></canvas>
+  <main class="card">
+    <div class="card-mark" aria-hidden="true"></div>
+    <h1></h1>
+    <p class="sub"></p>
+    <label class="field"><span class="field-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <circle cx="12" cy="7.5" r="4" stroke="currentColor" stroke-width="1.8" />
+          <path d="M4.5 20c.7-4 3.2-6 7.5-6s6.8 2 7.5 6" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" />
+        </svg></span><input id="user" placeholder=" " autocomplete="username" aria-label="اسم المستخدم"></label>
+    <label class="field"><span>🔒</span><input id="pass" type="password" placeholder=" " autocomplete="current-password"
+        aria-label="كلمة المرور"><span onclick="toggle()" style="cursor:pointer">👁</span></label>
+    <div id="error"></div><button type="button" onclick="login()">𝓛𝓸𝓰𝓲𝓷 </button>
+    <div class="decoration">━━━━ ❄ ━━━━</div>
+
+    <p class="footer">
+      A New Year, A New Chapter
+    </p>
+
+  </main>
+  <script>
+
+    function toggle() { let p = document.getElementById('pass'); p.type = p.type === 'password' ? 'text' : 'password' }
+    (function () {
+      const canvas = document.getElementById('fireworks'), ctx = canvas.getContext('2d');
+      let w = 0, h = 0, particles = [], last = 0;
+      function resize() { const d = Math.min(devicePixelRatio || 1, 2); w = innerWidth; h = innerHeight; canvas.width = w * d; canvas.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0) }
+      function burst() {
+        const x = w * (.12 + Math.random() * .76), y = h * (.10 + Math.random() * .55);
+        const hue = [330, 285, 195, 42, 0][Math.floor(Math.random() * 5)];
+        const count = 48 + Math.floor(Math.random() * 30);
+        for (let i = 0; i < count; i++) {
+          const a = Math.PI * 2 * i / count, spd = 1 + Math.random() * 3.2;
+          particles.push({ x, y, vx: Math.cos(a) * spd, vy: Math.sin(a) * spd, life: 55 + Math.random() * 30, max: 85, hue, size: 1 + Math.random() * 2.1 })
+        }
+      }
+      function frame(t) {
+        ctx.clearRect(0, 0, w, h);
+        if (t - last > 1050) { burst(); last = t }
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i]; p.x += p.vx; p.y += p.vy; p.vy += .025; p.vx *= .992; p.vy *= .992; p.life--;
+          ctx.globalAlpha = Math.max(0, p.life / p.max);
+          ctx.fillStyle = 'hsl(' + p.hue + ' 100% 72%)'; ctx.shadowBlur = 12; ctx.shadowColor = ctx.fillStyle;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
+          if (p.life <= 0) particles.splice(i, 1);
+        }
+        ctx.globalAlpha = 1; ctx.shadowBlur = 0; requestAnimationFrame(frame);
+      }
+      addEventListener('resize', resize); resize(); burst(); requestAnimationFrame(frame);
+    })();
+    function login() { if (document.getElementById('user').value === 'Sama' && document.getElementById('pass').value === '00:00') { location.href = 'world.html' } else { document.getElementById('error').textContent = 'تأكدي من البيانات يا سما ❤️' } }
+    document.addEventListener('keydown', e => { if (e.key === 'Enter') login() });
+  </script>
+</body>
+
+</html>
